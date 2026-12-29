@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Артур × Антон | З днем народження!</title>
+<style>
+[hidden]{display:none!important} *{box-sizing:border-box}
+:root{--gold:#ffbd32;color:#fff8e7;background:#101114;font:16px Arial,sans-serif}
+body{margin:auto;max-width:1260px;padding:0 5% 60px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{height:82px;border-bottom:1px solid #444}
+strong,small,label{font:bold 13px monospace;letter-spacing:1px}
+strong{font-size:19px;font-style:italic}
+em,small{color:var(--gold);font-style:normal}
+a,button{color:inherit;text-decoration:none;cursor:pointer;font:bold 15px Arial;border:0;background:none;padding:14px 0}
+button{background:var(--gold);color:black;padding:16px 23px;border-radius:5px;touch-action:manipulation}
+button:active{transform:scale(.96)}
+main{position:relative;isolation:isolate;margin:30px 0 0;background:#191a1e;overflow:hidden;text-align:center}
+.pics{display:flex;height:clamp(340px,45vw,580px);position:relative}
+.pics img{width:50%;object-fit:cover;filter:grayscale(1) contrast(1.18);object-position:40% 28%}
+.pics img+img{object-position:45% 40%}
+.pics:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 32%,#101114 99%),repeating-linear-gradient(transparent 0 3px,#0002 3px 4px)}
+.tag{position:absolute;top:18px;left:18px;background:#111;padding:8px 12px;color:white}
+.tag:before{content:"● ";color:#ff533b}
+.title{position:relative;margin-top:clamp(-205px,-16vw,-110px)}
+h1,h2{font-weight:1000;font-style:italic;letter-spacing:-.06em;text-transform:uppercase}
+h1{font-size:min(8.7vw,107px);margin:12px 0 18px;line-height:.95;transform:scaleX(.95)}
+h1 em{color:var(--gold)}
+p{line-height:1.55;color:#dedede;max-width:610px;margin:20px auto}
+main p{padding:0 16px}
+main button{margin-bottom:24px}
+section{padding-top:50px}
+h2{font-size:clamp(31px,5vw,56px);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+article{background:#202227;border:1px solid #414349;padding:22px;border-radius:9px}
+h3{font-size:24px;margin:12px 0}
+article p{min-height:50px}
+article button{width:100%}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.gallery button{padding:0;overflow:hidden;background:#222}
+.gallery img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+dialog{background:#191b20;color:white;border:1px solid #555;width:min(94%,540px);padding:16px;border-radius:10px;text-align:center}
+dialog::backdrop{background:#000d}
+dialog img{max-width:100%;height:64vh;object-fit:contain}
+.row button{padding:12px 18px}
+canvas{width:100%;display:block;margin:14px auto;touch-action:none}
+#party{position:fixed;inset:0;pointer-events:none;margin:0;height:100%;z-index:5}
+#duel button{display:block;width:100%;height:clamp(95px,23vh,190px);font-size:25px;background:#ffbd32}
+#duel button:first-child{transform:rotate(180deg);background:#70cbff}
+#status{min-height:48px}
+@media(max-width:680px){
+header{height:64px}strong{font-size:15px}nav a{font-size:13px}
+.pics{height:92vw}.pics img{object-position:36% 28%}
+.title{margin-top:-26vw}h1{font-size:9.6vw}main{margin-top:14px}
+.grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(3,1fr)}
+article p{min-height:0}section{padding-top:35px}
+}
+</style>
+<header><strong>TWINS <em>’90</em></strong><nav><a href="#games">Ігри</a><a href="#photos">Фото</a><a href="#toast">Тост</a></nav></header>
+<main>
+<div class="pics"><img src="4.jpg" alt="Артур"><img src="11.jpg" alt="Антон"><small class="tag">REC</small></div>
+<div class="title"><small>З ДНЕМ НАРОДЖЕННЯ, БРАТИ!</small>
+<h1>Артур <em>×</em> Антон</h1>
+<p>Хлопці, бажаю вам міцного здоров’я, своїх людей поруч і стільки вдалих угод, щоб барашки вже самі паслися на вашому ранчо.</p>
+<button id="fire">Запустити салют ✦</button></div>
+</main>
+<section id="games"><h2>Аркада <em>90-х</em></h2>
+<div class="grid">
+<article><small>🐏 &nbsp; 1 ГРАВЕЦЬ</small><h3>Криптобаран</h3><p>Стрибай через ящики й збирай біткоїни. Хто з братів набере більше?</p><button id="run">Грати →</button></article>
+<article><small>⚡ &nbsp; 2 ГРАВЦІ</small><h3>Дуель близнюків</h3><p>Сідайте навпроти й тримайте телефон між собою. Хто першим натисне після сигналу?</p><button id="fight">Грати →</button></article>
+</div></section>
+<section id="photos"><h2>Наші <em>кадри</em></h2><div class="gallery"></div></section>
+<section id="toast"><h2>За вас, <em>брати!</em></h2>
+<p>Артуре й Антоне, ви з першого дня в одній команді. Бажаю, щоб і через 50 років ви так само підколювали один одного за одним столом. Щоб кожен зі своїх задумів довів до кінця, а на нові пригоди завжди вистачало часу. За вас і за мирне небо над нами!</p></section>
+<canvas id="party"></canvas>
+<dialog id="box"><div class="row"><small id="name"></small><button id="closeBox" aria-label="Закрити">✕</button></div>
+<div id="viewer"><img id="photo" alt="Фото братів"><div class="row"><button id="prev">←</button><button id="next">→</button></div></div>
+<canvas id="track" width="480" height="260"></canvas>
+<div id="duel"><button>Артур</button><p id="status"></p><button>Антон</button></div>
+<button id="start">Старт</button></dialog>
+<script>
+const get=id=>document.getElementById(id)
+const box=get('box'),track=get('track'),start=get('start'),statusLine=get('status')
+let frame,timer,mode,index,active=false
+function stop(){
+ active=false
+ cancelAnimationFrame(frame)
+ clearTimeout(timer)
+}
+box.onclose=stop
+get('closeBox').onclick=()=>box.close()
+function openMode(type,title){
+ stop()
+ mode=type
+ get('name').textContent=title
+ for(const id of ['viewer','track','duel'])get(id).hidden=id!==type
+ start.hidden=type==='viewer'
+ start.textContent='Старт'
+ box.showModal()
+}
+function showPhoto(n){
+ index=(n+11)%11
+ get('photo').src=(index+1)+'.jpg'
+ get('name').textContent=(index+1)+' / 11'
+}
+for(let i=0;i<11;i++){
+ const b=document.createElement('button')
+ b.innerHTML='<img loading="lazy" src="'+(i+1)+'.jpg" alt="Фото '+(i+1)+'">'
+ b.onclick=()=>{openMode('viewer','');showPhoto(i)}
+ document.querySelector('.gallery').append(b)
+}
+get('prev').onclick=()=>showPhoto(index-1)
+get('next').onclick=()=>showPhoto(index+1)
+const confetti=get('party'),paint=confetti.getContext('2d')
+let burst
+get('fire').onclick=()=>{
+ cancelAnimationFrame(burst)
+ const w=confetti.width=innerWidth,h=confetti.height=innerHeight
+ const bits=Array.from({length:220},(_,i)=>({x:Math.random()*w,y:-Math.random()*h,v:4+Math.random()*8,c:['#ffbd32','#fff','#49bcff'][i%3]}))
+ function fall(){
+ paint.clearRect(0,0,w,h)
+ for(const b of bits){
+ b.y+=b.v
+ paint.fillStyle=b.c
+ paint.fillRect(b.x+15*Math.sin(b.y/40),b.y,7,10)
+ }
+ if(bits.some(b=>b.y<h))burst=requestAnimationFrame(fall)
+ }
+ fall()
+}
+const ctx=track.getContext('2d')
+let y,velocity,x,score,last,coin
+function draw(){
+ ctx.fillStyle='#101622'
+ ctx.fillRect(0,0,480,260)
+ ctx.fillStyle='#25354a'
+ for(let i=0;i<14;i++)ctx.fillRect(i*36,210-(i*41%110),32,120)
+ ctx.fillStyle='#ffbd32'
+ ctx.fillRect(0,210,480,4)
+ ctx.font='bold 20px monospace'
+ ctx.fillText('₿ '+score,20,32)
+ ctx.fillRect(x,172,34,38)
+ ctx.fillStyle='#151515'
+ ctx.fillText('×',x+10,197)
+ ctx.font='42px Arial'
+ ctx.fillText('🐏',55,205-y)
+ ctx.fillStyle='#ffbd32'
+ if(coin)ctx.fillText('₿',x+4,120)
+}
+function reset(){
+ y=velocity=score=0
+ x=480
+ coin=true
+ draw()
+}
+get('run').onclick=()=>{openMode('track','Криптобаран · Торкнись поля, щоб стрибнути');reset()}
+function tick(now){
+ const dt=Math.min(.035,(now-last)/1000)
+ last=now
+ velocity-=1300*dt
+ y=Math.max(0,y+velocity*dt)
+ x-=(235+Math.min(score*12,200))*dt
+ if(x<100&&x>22){
+ if(y<35){
+ stop()
+ start.hidden=false
+ start.textContent='Рахунок '+score+' · Ще раз'
+ return
+ }
+ if(coin&&y>55){score++;coin=false}
+ }
+ if(x<-40){x=480;coin=true}
+ draw()
+ frame=requestAnimationFrame(tick)
+}
+function jump(){if(active&&mode==='track'&&!y)velocity=540}
+track.onpointerdown=jump
+document.addEventListener('keydown',e=>{
+ if(box.open&&mode==='track'&&e.code==='Space'&&active){e.preventDefault();jump()}
+})
+let ready
+get('fight').onclick=()=>{
+ openMode('duel','Дуель близнюків')
+ statusLine.textContent='Чекайте зеленого сигналу!'
+}
+for(const player of get('duel').querySelectorAll('button')){
+ player.onpointerdown=()=>{
+ if(!active)return
+ stop()
+ statusLine.textContent=ready?player.textContent+' переміг!':player.textContent+' натиснув зарано. Перемагає суперник!'
+ start.hidden=false
+ start.textContent='Реванш'
+ }
+}
+start.onclick=()=>{
+ stop()
+ start.hidden=true
+ active=true
+ if(mode==='track'){
+ reset()
+ last=performance.now()
+ frame=requestAnimationFrame(tick)
+ }else{
+ ready=false
+ statusLine.style.color='white'
+ statusLine.textContent='Чекайте…'
+ timer=setTimeout(()=>{
+ ready=true
+ statusLine.style.color='#68ff83'
+ statusLine.textContent='НАТИСКАЙТЕ!'
+ },1500+Math.random()*3500)
+ }
+}
+</script>
+</html>
+
